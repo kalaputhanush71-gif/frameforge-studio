@@ -35,4 +35,6 @@ contactForm.addEventListener('submit', (event) => {
 
   console.info('Demo enquiry:', { name, email, project, details });
   contactForm.reset();
+});emailjs.init({
+  publicKey: "T2_1iITm8GpSTEumM"
 });
