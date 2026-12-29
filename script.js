@@ -1,3 +1,4 @@
+
 const menuToggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
@@ -13,28 +14,49 @@ navLinks.querySelectorAll('a').forEach((link) => {
   });
 });
 
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+// EmailJS setup
+emailjs.init({
+  publicKey: "T2_1iITm8GpSTEumM"
+});
 
 const contactForm = document.getElementById('contactForm');
 const formMessage = document.getElementById('formMessage');
 
-contactForm.addEventListener('submit', (event) => {
+contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   if (!contactForm.reportValidity()) return;
 
   const formData = new FormData(contactForm);
-  const name = formData.get('name').trim();
-  const email = formData.get('email').trim();
-  const project = formData.get('project');
-  const details = formData.get('details').trim();
 
-  // Front-end demo only: no message is sent or stored.
-  formMessage.textContent =
-    `Thanks, ${name}! Your ${project.toLowerCase()} enquiry is ready. Connect a form backend or business email to receive submissions.`;
+  const templateParams = {
+    from_name: formData.get('name').trim(),
+    from_email: formData.get('email').trim(),
+    service: formData.get('project'),
+    message: formData.get('details').trim()
+  };
 
-  console.info('Demo enquiry:', { name, email, project, details });
-  contactForm.reset();
-});emailjs.init({
-  publicKey: "T2_1iITm8GpSTEumM"
+  formMessage.textContent = 'Sending your enquiry...';
+
+  try {
+    await emailjs.send(
+      'service_ifwb83c',
+      'template_v4v7dvi',
+      templateParams
+    );
+
+    formMessage.textContent =
+      'Thank you! Your enquiry was sent successfully.';
+
+    contactForm.reset();
+
+  } catch (error) {
+    console.error('Email error:', error);
+
+    formMessage.textContent =
+      'Sorry, message could not be sent. Please try again.';
+  }
 });
