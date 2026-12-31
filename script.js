@@ -78,8 +78,69 @@ if (!prompt) {
   return;
 }
 
-imagePreview.textContent =
-  'Your prompt is ready! AI generation service connection is coming next.';
+
+// FRAMEFORGE CREATE - AI IMAGE GENERATOR
+
+const aiPrompt = document.getElementById('aiImagePrompt');
+const generateBtn = document.getElementById('generateImageBtn');
+const imagePreview = document.getElementById('aiImagePreview');
+
+const AI_API_URL =
+  'https://frameforge-ai.kalaputhanush71.workers.dev/api/generate';
+
+if (aiPrompt && generateBtn && imagePreview) {
+
+  generateBtn.addEventListener('click', async () => {
+
+    const prompt = aiPrompt.value.trim();
+
+    if (!prompt) {
+      imagePreview.textContent =
+        'Please enter an image description first.';
+      return;
+    }
+
+    generateBtn.disabled = true;
+    generateBtn.textContent = 'Generating...';
+    imagePreview.textContent = 'Creating your AI image...';
+
+    try {
+      const response = await fetch(AI_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ prompt })
+      });
+
+      if (!response.ok) {
+        throw new Error('Image generation failed: ' + response.status);
+      }
+
+      const imageBlob = await response.blob();
+      const imageUrl = URL.createObjectURL(imageBlob);
+
+      imagePreview.replaceChildren();
+
+      const img = document.createElement('img');
+      img.src = imageUrl;
+      img.alt = 'AI Generated Image';
+
+      imagePreview.appendChild(img);
+
+    } catch (error) {
+      console.error('AI Image Error:', error);
+
+      imagePreview.textContent =
+        'Image generation failed. Please try again.';
+    }
+
+    generateBtn.disabled = false;
+    generateBtn.textContent = 'Generate Image ✦';
+
+  });
+
+}
 
 });
 
