@@ -60,3 +60,27 @@ contactForm.addEventListener('submit', async (event) => {
       'Sorry, message could not be sent. Please try again.';
   }
 });
+// FRAMEFORGE CREATE - AI IMAGE GENERATOR
+
+const aiPrompt = document.getElementById('aiImagePrompt');
+const generateBtn = document.getElementById('generateImageBtn');
+const imagePreview = document.getElementById('aiImagePreview');
+
+if (aiPrompt && generateBtn && imagePreview) {
+
+generateBtn.addEventListener('click', () => {
+
+const prompt = aiPrompt.value.trim();
+
+if (!prompt) {
+  imagePreview.textContent =
+    'Please enter an image description first.';
+  return;
+}
+
+imagePreview.textContent =
+  'Your prompt is ready! AI generation service connection is coming next.';
+
+});
+
+}
